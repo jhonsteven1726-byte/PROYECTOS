@@ -1,0 +1,119 @@
+<%- include('partials/header') %>
+
+<nav class="navbar navbar-expand-lg navbar-glass">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">
+        Estética <span class="text-accent">Serenity</span>
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navContent">
+        <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item me-3 text-end d-none d-lg-block">
+                <div class="fw-bold text-white" style="font-size: 0.9rem;"><%= user.nombre %></div>
+                <small class="text-muted" style="font-size: 0.75rem;"><%= user.rol.toUpperCase() %></small>
+            </li>
+            <li class="nav-item">
+                <a href="/logout" class="btn btn-outline-glam btn-sm">Cerrar Sesión</a>
+            </li>
+        </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+    
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <h1 class="display-4 fw-bold text-white mb-2">Panel de Control</h1>
+            <p class="lead text-muted">Bienvenido a Serenity, <%= user.nombre %>.</p>
+        </div>
+        <div class="col-lg-4 text-end d-none d-lg-block">
+            <span class="badge bg-white text-dark p-2 rounded-pill">
+                📅 <%= new Date().toLocaleDateString() %>
+            </span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <% if (user.rol === 'estilista') { %>
+            <div class="col-12">
+                <div class="card card-custom p-5 border border-secondary" style="background: linear-gradient(145deg, #1a1a1a, #111);">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div>
+                            <h2 class="fw-bold text-white mb-2">
+                                <i class="bi bi-calendar-check text-accent me-2"></i> Mi Agenda
+                            </h2>
+                            <p class="text-muted mb-0">Accede directamente a tus citas asignadas.</p>
+                        </div>
+                        <a href="/agenda" class="btn btn-glam btn-lg px-5 shadow-lg">
+                            <i class="bi bi-eye me-2"></i> Ver Mis Citas
+                        </a>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+
+        <% if (user.rol === 'admin') { %>
+            <div class="col-md-4">
+                <div class="card card-custom h-100 p-4">
+                    <div class="card-body">
+                        <i class="bi bi-calendar-week icon-feature"></i>
+                        <h3 class="h4 mt-3 text-white">Agenda</h3>
+                        <p class="text-muted small mb-4">Gestionar citas y horarios.</p>
+                        <a href="/agenda" class="btn btn-glam w-100">Abrir</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-custom h-100 p-4">
+                    <div class="card-body">
+                        <i class="bi bi-box-seam icon-feature"></i>
+                        <h3 class="h4 mt-3 text-white">Inventario</h3>
+                        <p class="text-muted small mb-4">Control de stock.</p>
+                        <a href="/inventario" class="btn btn-glam w-100">Gestionar</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-custom h-100 p-4">
+                    <div class="card-body">
+                        <i class="bi bi-people icon-feature"></i>
+                        <h3 class="h4 mt-3 text-white">Equipo</h3>
+                        <p class="text-muted small mb-4">Usuarios y seguridad.</p>
+                        <a href="/personal/nuevo" class="btn btn-glam w-100">Configurar</a>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+
+        <% if (user.rol === 'cliente') { %>
+            <div class="col-md-6">
+                <div class="card card-custom h-100 p-4 text-center">
+                    <div class="card-body">
+                        <i class="bi bi-calendar-plus icon-feature"></i>
+                        <h3 class="text-white">Reservar</h3>
+                        <p class="text-muted mb-4">Agenda tu momento de relax.</p>
+                        <a href="/agenda" class="btn btn-glam px-5">Reservar Ahora</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card card-custom h-100 p-4 text-center">
+                    <div class="card-body">
+                        <i class="bi bi-clock-history icon-feature"></i>
+                        <h3 class="text-white">Mis Citas</h3>
+                        <p class="text-muted mb-4">Tu historial de belleza.</p>
+                        <a href="/mis-citas" class="btn btn-outline-glam px-5">Ver Historial</a>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+
+    </div>
+</div>
+<%- include('partials/footer') %>

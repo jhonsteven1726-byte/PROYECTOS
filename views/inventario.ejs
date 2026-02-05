@@ -1,0 +1,116 @@
+<%- include('partials/header') %>
+
+<nav class="navbar navbar-glass fixed-top">
+  <div class="container">
+    <div class="d-flex align-items-center">
+        <a class="btn btn-outline-glam btn-sm rounded-circle me-3" href="/dashboard"><i class="bi bi-arrow-left"></i></a>
+        <span class="navbar-brand">INVENTARIO</span>
+    </div>
+  </div>
+</nav>
+
+<div class="container pb-5">
+    <div class="row">
+        
+        <div class="col-md-4 mb-4">
+            
+            <div class="card card-custom p-4 mb-4">
+                <h5 class="fw-bold text-white mb-3"><i class="bi bi-box-seam text-accent me-2"></i>Nueva Remesa</h5>
+                <p class="small text-muted mb-3">Llegó mercadería de un producto existente.</p>
+                
+                <form action="/inventario/agregar" method="POST">
+                    <div class="mb-3">
+                        <label class="small text-muted fw-bold mb-1">PRODUCTO</label>
+                        <select name="id_producto" class="form-select" required>
+                            <% productos.forEach(function(prod) { %>
+                                <option value="<%= prod.id_producto %>"><%= prod.nombre %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small text-muted fw-bold mb-1">CANTIDAD (+)</label>
+                        <input type="number" name="cantidad_nueva" class="form-control" placeholder="Ej: 12" min="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-glam w-100">Actualizar Stock</button>
+                </form>
+            </div>
+
+            <div class="card card-custom p-4 border-secondary" style="border-style: dashed;">
+                <h5 class="fw-bold text-white mb-3"><i class="bi bi-plus-circle text-success me-2"></i>Crear Producto</h5>
+                <p class="small text-muted mb-3">Registra un item nuevo en el sistema.</p>
+                
+                <form action="/inventario/crear" method="POST">
+                    <div class="mb-3">
+                        <label class="small text-muted fw-bold mb-1">NOMBRE</label>
+                        <input type="text" name="nombre" class="form-control" placeholder="Ej: Shampoo Keratina" required>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="small text-muted fw-bold mb-1">UNIDAD</label>
+                            <select name="unidad" class="form-select">
+                                <option value="unidades">Unidades</option>
+                                <option value="ml">Mililitros (ml)</option>
+                                <option value="gr">Gramos (gr)</option>
+                                <option value="cajas">Cajas</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="small text-muted fw-bold mb-1">MINIMO</label>
+                            <input type="number" name="stock_minimo" class="form-control" value="5" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-outline-glam w-100">Guardar Nuevo</button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="col-md-8">
+            <div class="card card-custom p-0 overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-custom mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Producto</th>
+                                <th class="text-center">Mínimo</th>
+                                <th class="text-center">Actual</th>
+                                <th class="text-end pe-4">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if(productos.length === 0) { %>
+                                <tr><td colspan="4" class="text-center py-5 text-muted">No hay productos registrados.</td></tr>
+                            <% } %>
+
+                            <% productos.forEach(function(prod) { %>
+                                <% 
+                                let esCritico = prod.cantidad <= prod.stock_minimo; 
+                                let claseFila = esCritico ? 'alerta-stock' : '';
+                                %>
+                                <tr class="<%= claseFila %>">
+                                    <td class="ps-4">
+                                        <div class="text-white fw-bold"><%= prod.nombre %></div>
+                                        <div class="small text-muted"><%= prod.unidad_medida %></div>
+                                    </td>
+                                    <td class="text-center text-muted"><%= prod.stock_minimo %></td>
+                                    <td class="text-center">
+                                        <span class="h5 fw-bold <%= esCritico ? 'text-accent' : 'text-white' %>"><%= prod.cantidad %></span>
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <% if (esCritico) { %>
+                                            <span class="badge bg-danger">CRÍTICO</span>
+                                        <% } else { %>
+                                            <span class="badge bg-dark border border-secondary text-muted">OK</span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,155 @@
+<%- include('partials/header') %>
+
+<nav class="navbar navbar-expand-lg navbar-glass fixed-top">
+  <div class="container">
+    <div class="d-flex align-items-center">
+        <a class="btn btn-light rounded-circle shadow-sm me-3" href="/dashboard"><i class="bi bi-arrow-left"></i></a>
+        <a class="navbar-brand" href="#">AGENDA</a>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+         <span class="badge bg-soft-primary text-dark d-none d-md-block"><i class="bi bi-person"></i> <%= user.nombre %></span>
+    </div>
+  </div>
+</nav>
+
+<div class="container pb-5">
+    <div class="row">
+        
+        <div class="col-lg-4 mb-4">
+            <div class="card card-custom p-4 border-0">
+                <h5 class="fw-bold mb-4 text-primary"><i class="bi bi-plus-circle me-2"></i>Nueva Cita</h5>
+                
+                <form action="/agendar" method="POST">
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">CLIENTE</label>
+                        <% if (user.rol === 'cliente') { %>
+                            <input type="text" class="form-control rounded-pill bg-dark border-secondary text-white" value="<%= user.nombre %>" readonly>
+                            <input type="hidden" name="id_cliente" value="<%= user.id_usuario %>">
+                        <% } else { %>
+                            <select name="id_cliente" class="form-select rounded-pill bg-light border-0 px-3" required>
+                                <% clientes.forEach(function(c) { %>
+                                    <option value="<%= c.id_usuario %>"><%= c.nombre %></option>
+                                <% }); %>
+                            </select>
+                        <% } %>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">SERVICIO</label>
+                        <select name="id_servicio" class="form-select rounded-pill bg-light border-0 px-3" required>
+                            <% servicios.forEach(function(s) { %>
+                                <option value="<%= s.id_servicio %>"><%= s.nombre %> ($<%= s.precio %>)</option>
+                            <% }); %>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">ESTILISTA</label>
+                        <select name="id_estilista" class="form-select rounded-pill bg-light border-0 px-3" required>
+                            <% estilistas.forEach(function(e) { %>
+                                <option value="<%= e.id_usuario %>"><%= e.nombre %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <label class="form-label small fw-bold text-muted">FECHA</label>
+                            <input type="date" name="fecha" class="form-control rounded-pill bg-light border-0 px-3" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-bold text-muted">HORA</label>
+                            <input type="time" name="hora" class="form-control rounded-pill bg-light border-0 px-3" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-glam w-100 shadow-sm">Confirmar Reserva</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card card-custom p-4 border-0">
+                <div class="d-flex justify-content-between mb-4">
+                    <h5 class="fw-bold">Agenda del Día</h5>
+                    <span class="badge bg-light text-dark border"><%= citas.length %> Registros</span>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-custom w-100">
+                        <thead>
+                            <tr>
+                                <th>Horario</th>
+                                <th>Cliente / Servicio</th>
+                                <th>Estilista</th>
+                                <th class="text-end">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if(citas.length === 0) { %>
+                                <tr><td colspan="4" class="text-center py-5 text-muted">No hay citas registradas.</td></tr>
+                            <% } else { %>
+                                <% citas.forEach(function(cita) { %>
+                                    <% let duracionTotal = cita.duracion_minutos + (cita.minutos_extra || 0); %>
+                                    
+                                    <% 
+                                        let nombreCliente = cita.cliente;
+                                        let claseOcupado = "";
+                                        if (user.rol === 'cliente' && cita.cliente !== user.nombre) {
+                                            nombreCliente = "Reservado"; // Ocultar nombre ajeno
+                                            claseOcupado = "text-muted fst-italic";
+                                        }
+                                    %>
+
+                                    <tr class="<%= cita.estado === 'finalizada' ? 'opacity-50' : '' %>">
+                                        <td>
+                                            <div class="fw-bold text-dark"><%= cita.hora %></div>
+                                            <div class="small text-muted"><%= new Date(cita.fecha).toLocaleDateString() %></div>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold <%= claseOcupado %>"><%= nombreCliente %></div>
+                                            <div class="small text-muted"><%= cita.servicio %> (<%= duracionTotal %>m)</div>
+                                            <% if(cita.minutos_extra > 0) { %><span class="badge bg-warning text-dark" style="font-size:0.6rem">+<%=cita.minutos_extra%> min</span><% } %>
+                                        </td>
+                                        <td><span class="badge bg-light text-dark border"><%= cita.estilista %></span></td>
+                                        <td class="text-end">
+                                            
+                                            <% if(cita.estado === 'finalizada') { %>
+                                                <div class="d-flex justify-content-end align-items-center gap-2">
+                                                    <span class="badge bg-success"><i class="bi bi-check-all"></i> LISTO</span>
+                                                    
+                                                    <% if (user.rol !== 'cliente') { %>
+                                                        <a href="/cita/borrar/<%= cita.id_cita %>" 
+                                                           class="btn btn-outline-danger btn-sm rounded-circle" 
+                                                           title="Borrar"
+                                                           onclick="return confirm('¿Borrar cita?')">
+                                                            <i class="bi bi-trash-fill"></i>
+                                                        </a>
+                                                    <% } %>
+                                                </div>
+
+                                            <% } else { %>
+                                                <% if (user.rol !== 'cliente') { %>
+                                                    <div class="d-flex justify-content-end gap-1">
+                                                        <a href="/cita/finalizar/<%= cita.id_cita %>" class="btn btn-success btn-sm rounded-circle shadow-sm" title="Finalizar"><i class="bi bi-check-lg"></i></a>
+                                                        <a href="/cita/extender/<%= cita.id_cita %>" class="btn btn-warning btn-sm rounded-circle shadow-sm text-white" title="+30 Min"><i class="bi bi-hourglass-split"></i></a>
+                                                    </div>
+                                                <% } else { %>
+                                                    <span class="badge bg-primary">AGENDADA</span>
+                                                <% } %>
+                                            <% } %>
+
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

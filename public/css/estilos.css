@@ -1,0 +1,161 @@
+/* --- GLAM SYSTEM: DARK NEON FINAL --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+:root {
+    --bg-body: #0f0f0f;       /* Negro Profundo */
+    --bg-card: #1a1a1a;       /* Gris Oscuro */
+    --bg-input: #2b2b2b;      /* Gris para inputs */
+    --text-main: #ffffff;     /* Blanco Puro */
+    --text-muted: #b0b0b0;    /* Gris Claro */
+    --primary: #8e44ad;       /* Morado */
+    --accent: #ff0055;        /* Rosa Neón */
+    --glass: rgba(15, 15, 15, 0.95);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    padding-top: 100px; 
+    padding-bottom: 50px;
+}
+
+a { text-decoration: none; }
+
+/* --- TEXTOS (Forzamos blanco) --- */
+h1, h2, h3, h4, h5, h6, label { color: var(--text-main) !important; font-weight: 700; }
+p, span, div, li { color: var(--text-main); }
+.text-muted { color: var(--text-muted) !important; }
+.text-accent { color: var(--accent) !important; }
+.text-dark { color: #000 !important; } 
+
+/* --- NAVBAR --- */
+.navbar-glass {
+    background-color: var(--glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem 0;
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    z-index: 1050;
+}
+.navbar-brand { font-size: 1.5rem; font-weight: 800; color: var(--text-main) !important; }
+
+/* --- TARJETAS --- */
+.card-custom {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* --- INPUTS --- */
+.form-control, .form-select {
+    background-color: var(--bg-input) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    padding: 12px;
+    border-radius: 10px;
+}
+.form-control:focus, .form-select:focus {
+    background-color: #333 !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(255, 0, 85, 0.2);
+    color: white !important;
+}
+option { background-color: #222; color: white; }
+::placeholder { color: #888 !important; opacity: 1; }
+
+/* --- BOTONES --- */
+.btn-glam {
+    background: var(--accent);
+    color: white !important;
+    font-weight: 700;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.btn-glam:hover {
+    background-color: #ff3377;
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+    transform: scale(1.02);
+}
+.btn-outline-glam {
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white !important;
+    border-radius: 50px;
+    padding: 5px 20px;
+}
+.btn-outline-glam:hover { background: white; color: black !important; }
+
+/* --- ICONOS --- */
+.icon-feature {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    background: linear-gradient(to bottom, var(--accent), var(--primary));
+    background-clip: text;          
+    -webkit-background-clip: text;  
+    -webkit-text-fill-color: transparent;
+    color: transparent; 
+}
+
+/* --- ALERTAS DE STOCK --- */
+.alerta-stock {
+    /* Aquí forzamos un color de fondo rojizo oscuro para las alertas */
+    background-color: rgba(220, 53, 69, 0.15) !important; 
+    border-left: 4px solid #dc3545 !important;
+}
+/* Asegurar que el texto dentro de alerta stock sea legible */
+.alerta-stock td {
+    color: #ffcccc !important; 
+}
+
+/* --- 7. SOLUCIÓN DEFINITIVA TABLA INVENTARIO --- */
+/* Esto mata cualquier estilo blanco de bootstrap */
+
+.table-custom {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 0;
+    background-color: var(--bg-card) !important; /* Fondo base oscuro */
+}
+
+/* Cabecera */
+.table-custom thead th {
+    background-color: #000000 !important; /* Cabecera negra total */
+    color: #ffffff !important;            /* Texto blanco */
+    border-bottom: 2px solid #333;
+    padding: 18px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* Cuerpo y Filas */
+.table-custom tbody tr {
+    background-color: var(--bg-card) !important; /* Fondo gris oscuro */
+}
+
+/* Celdas individuales (Aquí estaba el problema del blanco) */
+.table-custom tbody td {
+    background-color: var(--bg-card) !important; /* Fondo gris oscuro forzado */
+    color: #ffffff !important;                   /* Texto blanco forzado */
+    border-bottom: 1px solid #333;
+    padding: 15px;
+    vertical-align: middle;
+}
+
+/* Hover (Pasar el mouse) */
+.table-custom tbody tr:hover td {
+    background-color: #252525 !important; /* Un poco más claro al pasar mouse */
+    color: #ffffff !important;
+}
+
+/* Selección de texto (Azul feo -> Rosa cool) */
+::selection {
+    background: var(--accent);
+    color: white;
+}

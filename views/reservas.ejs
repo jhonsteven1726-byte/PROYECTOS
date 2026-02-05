@@ -1,0 +1,76 @@
+<%- include('partials/header') %>
+
+<nav class="navbar navbar-glass fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+        Estética <span class="text-accent">Serenity</span>
+    </a>
+    <a href="/" class="btn btn-outline-glam btn-sm">Soy Staff</a>
+  </div>
+</nav>
+
+<div class="container">
+    <div class="text-center mb-5 fade-in-up">
+        <h1 class="fw-bold text-white display-5">Disponibilidad</h1>
+        <p class="text-muted">Encuentra tu horario ideal en Serenity.</p>
+    </div>
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6">
+            <div class="card card-custom p-2 border-secondary">
+                <form action="/reservas" method="GET" class="d-flex gap-2 align-items-center">
+                    <div class="flex-grow-1">
+                        <input type="date" name="fecha" class="form-control border-0 bg-transparent" value="<%= fecha %>" required>
+                    </div>
+                    <button class="btn btn-glam rounded-pill px-4" type="submit">Buscar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <% if(citas.length === 0) { %>
+                <div class="text-center py-5">
+                    <div class="mb-3">
+                        <i class="bi bi-stars text-accent" style="font-size: 4rem;"></i>
+                    </div>
+                    <h3 class="text-white fw-bold">¡Todo Libre!</h3>
+                    <p class="text-muted">No hay citas para el <%= fecha %>.</p>
+                </div>
+            <% } else { %>
+                <div class="card card-custom p-0 overflow-hidden shadow-lg">
+                    <div class="card-header bg-dark border-bottom border-secondary p-3">
+                        <small class="text-muted fw-bold text-uppercase ls-1">Horarios Ocupados (<%= fecha %>)</small>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="ps-4">Estilista</th>
+                                    <th>Servicio</th>
+                                    <th class="text-center text-accent">Ocupado</th>
+                                    <th class="text-center text-success">Libre</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% citas.forEach(function(cita) { %>
+                                    <tr>
+                                        <td class="ps-4"><span class="fw-bold text-white"><%= cita.nombre_estilista %></span></td>
+                                        <td class="text-muted"><%= cita.servicio %></td>
+                                        <td class="text-center"><span class="badge bg-danger bg-opacity-25 text-danger border border-danger"><%= cita.hora.substring(0, 5) %></span></td>
+                                        <td class="text-center"><span class="badge bg-success bg-opacity-25 text-success border border-success"><%= cita.hora_fin %> <i class="bi bi-check ms-1"></i></span></td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="text-center mt-3">
+                    <small class="text-muted fst-italic">* Solo se muestran los huecos ocupados.</small>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+<%- include('partials/footer') %>

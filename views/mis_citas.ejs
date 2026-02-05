@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+
+<nav class="navbar navbar-expand-lg navbar-glass fixed-top">
+  <div class="container">
+    <div class="d-flex align-items-center">
+        <a class="btn btn-light rounded-circle shadow-sm me-3" href="/dashboard"><i class="bi bi-arrow-left"></i></a>
+        <a class="navbar-brand" href="#">MIS CITAS</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card card-custom p-4 border-0">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-soft-primary p-3 rounded-circle me-3">
+                        <i class="bi bi-clock-history text-primary h3 m-0"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold m-0">Historial</h4>
+                        <p class="text-muted small m-0">Tus tratamientos realizados y pendientes.</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-custom">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Servicio</th>
+                                <th>Estilista</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if(citas.length === 0) { %>
+                                <tr><td colspan="4" class="text-center py-5 text-muted">Aún no tienes citas.</td></tr>
+                            <% } else { %>
+                                <% citas.forEach(function(cita) { %>
+                                    <tr>
+                                        <td>
+                                            <div class="fw-bold"><%= new Date(cita.fecha).toLocaleDateString() %></div>
+                                            <div class="small text-muted"><%= cita.hora %></div>
+                                        </td>
+                                        <td class="fw-bold"><%= cita.servicio %> <span class="text-muted fw-normal">($<%= cita.precio %>)</span></td>
+                                        <td><%= cita.estilista %></td>
+                                        <td>
+                                            <% if(cita.estado == 'confirmada') { %>
+                                                <span class="badge bg-primary rounded-pill">PROGRAMADA</span>
+                                            <% } else if(cita.estado == 'finalizada') { %>
+                                                <span class="badge bg-success rounded-pill">COMPLETADA</span>
+                                            <% } else { %>
+                                                <span class="badge bg-secondary rounded-pill"><%= cita.estado %></span>
+                                            <% } %>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
